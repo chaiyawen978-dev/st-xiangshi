@@ -51,3 +51,11 @@
 #xs_root .xs-main{background-color:#111!important;color:#fff!important}
 #xs_root .xs-sec{background-color:#f4f4f5!important;color:#1f1f1f!important}
 #xs_root .xs-re{flex:0 0 auto!important;padding:0 18px!important}
+#xs_root .xs-cardhost{display:block!important;margin-top:4px!important}
+#xs_root .xs-tip{font-size:12px!important;color:#a0a0a0!important;padding:4px 0 6px!important}
+#xs_root .xs-sk{cursor:pointer!important}
+#xs_root .xs-sk::after{left:30px!important}
+#xs_root .xs-dot{flex:none!important;width:18px!important;height:18px!important;border-radius:50%!important;border:1.5px solid #cfcfcf!important}
+#xs_root .xs-dot.on{border:5px solid #111!important}
+#xs_root .xs-mini{flex:none!important;height:28px!important;padding:0 12px!important;border-radius:14px!important;background-color:#f4f4f5!important;color:#d4473d!important;font-size:12px!important}
+#xs_root .xs-hd .xs-x+.xs-x{margin-left:-6px!important}
