@@ -490,6 +490,18 @@
     .szc *{box-sizing:border-box;margin:0;padding:0;border:0;font:inherit;color:inherit;line-height:inherit;text-shadow:none;letter-spacing:inherit;}
     .szc svg{display:inline-block;flex:none;}
     .szc p{margin:0;}
+    .szc .xs-avb{display:flex;flex-direction:column;align-items:center;padding:22px 16px 16px;text-align:center;color:var(--c-tx);}
+    .szc .xs-avs{display:flex;align-items:center;gap:14px;}
+    .szc .xs-av{display:block;width:68px;height:68px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2.5px var(--c-pa),0 0 0 4px var(--c-ac);}
+    .szc .xs-av img,.szc .xs-av i{display:block;width:100%;height:100%;object-fit:cover;font-style:normal;text-align:center;line-height:68px;font-size:28px;}
+    .szc .xs-avb-m .xs-av{width:54px;height:54px;}.szc .xs-avb-m .xs-av i{line-height:54px;font-size:22px;}
+    .szc .xs-avb-s .xs-av{width:42px;height:42px;}.szc .xs-avb-s .xs-av i{line-height:42px;font-size:18px;}
+    .szc .xs-avh{font-style:normal;color:var(--c-ac);font-size:16px;}
+    .szc .xs-avn{margin-top:12px;font-size:16px;font-weight:600;}
+    .szc .xs-avn{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+    .szc .xs-avn .xs-amp{display:inline!important;color:var(--c-ac);margin:0 4px;font-weight:400;}
+    .szc .xs-avs .xs-avh{display:inline!important;}
+    .szc .xs-avd{margin-top:3px;font-size:12px;color:var(--c-sub);letter-spacing:1px;}
     .szc.xs-noav .ht-who>.ht-av,.szc.xs-noav .x-head>.x-av,.szc.xs-noav .pq-post>.pq-av,.szc.xs-noav .xh-bar>.xh-av,.szc.xs-noav .cu-head>.cu-av,.szc.xs-noav .wy-cover img,.szc.xs-noav .mv-img{display:none!important;}
     .szc b{font-weight:700;}
     .szc img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;}
@@ -967,16 +979,16 @@
     const charAvatarUrl = c => `/thumbnail?type=avatar&file=${encodeURIComponent(c.avatar)}`;
     const clip = (t, n = 80) => { const s = String(t || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); return Array.from(s).length > n ? Array.from(s).slice(0, n).join('') + '…' : (s || '……'); };
     function exOf(c, st, tplId) {
-        const who = S().who || 'b';
+        const s = S(), avC = s.avC !== false, avU = s.avU !== false;
         const char = nameOf(c), user = userName(), days = knowDays(st.first);
         const cAvUrl = charAvatarUrl(c), uAvUrl = userAvatar();
-        const mainAv = who === 'u' ? uAvUrl : who === 'no' ? '' : cAvUrl;
-        const meAv = who === 'b' ? uAvUrl : '';
+        const mainAv = avC ? cAvUrl : '';
+        const meAv = avU ? uAvUrl : '';
         const topH = st.hours.indexOf(Math.max(...st.hours));
         const live = S().live[c.avatar] || 0;
         const firstCn = fmt(st.first, 'cnt'), lastCn = fmt(st.last, 'cnt');
         const ex = {
-            id: c.avatar, charName: char, charAvatar: mainAv, saidAt: st.first, savedAt: Date.now(),
+            id: c.avatar, charName: char, charAvatar: mainAv, cAv: cAvUrl, uAv: uAvUrl, user, days, saidAt: st.first, savedAt: Date.now(),
             book: `${char}与${user}`, ch: days, title: `认识${char}的第 ${days} 天`, to: user,
             tags: ['相识时光', `第${days}天`],
             text: `认识第 ${days} 天。\n从 ${firstCn} 第一次说话到今天，我们一共聊了 ${dur(st.est)}。\n${big(st.total)} 条消息，${big(st.words)} 字，聊过 ${st.days} 天。`,
@@ -1006,9 +1018,26 @@
 
     /* ===== 卡片样式、出图 ===== */
     function injectCardCss() { if (document.getElementById('xs-card-css')) return; const st = document.createElement('style'); st.id = 'xs-card-css'; st.textContent = CARD_CSS; document.head.appendChild(st); }
+    // 每套卡片都加一排大头像（角色 / 我，各自能关）
+    const AV_AT = { haitang: ['.ht-top', 'after'], jjwxc: ['.jj-nav', 'after'], x: ['.x-top', 'after'], notes: ['.nt-bar', 'after'], wyy: ['.wy-bar', 'after'], pyq: ['.pq-bar', 'after'], xhs: ['.xh-bar', 'after'], wxds: ['.wd-bar', 'after'], doubao: ['.db-bar', 'after'], letter: ['.lt-paper', 'in'], custom: ['.cu-card', 'in'] };
+    function avBand(ex) {
+        const s = S(), avC = s.avC !== false, avU = s.avU !== false;
+        if (!avC && !avU) return '';
+        const one = (n, u) => cAv(n, u, 'xs-av');
+        const names = [avC ? esc(ex.charName) : '', avU ? esc(ex.user) : ''].filter(Boolean).join(' <span class="xs-amp">&amp;</span> ');
+        return `<div class="xs-avb xs-avb-${s.avSize || 'l'}"><div class="xs-avs">${avC ? one(ex.charName, ex.cAv) : ''}${avC && avU ? '<i class="xs-avh">♡</i>' : ''}${avU ? one(ex.user, ex.uAv) : ''}</div><div class="xs-avn">${names}</div><div class="xs-avd">相识第 ${ex.days} 天</div></div>`;
+    }
     function cardHtml(ex, tplId) {
-        const h = renderCard(ex, tplId);
-        return S().who === 'no' ? h.replace('class="szc ', 'class="szc xs-noav ') : h;
+        const t = document.createElement('template'); t.innerHTML = renderCard(ex, tplId).trim();
+        const card = t.content.firstElementChild;
+        if (S().avC === false) card.classList.add('xs-noav');
+        const band = avBand(ex);
+        if (band) {
+            const at = AV_AT[tplId], el = at && card.querySelector(at[0]);
+            if (el && at[1] === 'after') el.insertAdjacentHTML('afterend', band);
+            else (el || card).insertAdjacentHTML('afterbegin', band);
+        }
+        return card.outerHTML;
     }
     async function cardToPng(ex, tplId) {
         injectCardCss();
@@ -1108,12 +1137,13 @@
         const m = /(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)/.exec(c || '');
         return m ? (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) > 150 : false;
     };
+    const sw = (k, t, on) => `<label class="xs-cell xs-sw"><span>${t}</span><input type="checkbox" data-k="${k}" ${on ? 'checked' : ''}><i></i></label>`;
     const seg = (k, arr, cur) => `<div class="xs-seg">${arr.map(([v, t]) => `<button type="button" data-seg="${k}" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
     const tplName = () => { const id = S().tpl || 'haitang'; return S().skinName?.[id] || tplOf(id).name; };
     const MODULES = [
         { id: 'card', name: '相识卡片', note: () => tplName() },
         { id: 'skin', name: '美化', note: () => `${TPLS.length} 套 · 可导入导出` },
-        { id: 'who', name: '头像', note: () => (WHO.find(w => w[0] === (S().who || 'b')) || WHO[0])[1] },
+        { id: 'who', name: '头像', note: () => { const s = S(), a = s.avC !== false, b = s.avU !== false; return a && b ? '角色和我' : a ? '只有角色' : b ? '只有我' : '已关'; } },
         { id: 'stats', name: '详细数据', note: () => '时长、条数、几点聊' },
         { id: 'first', name: '第一句话', note: () => '你们最开始说的' },
         { id: 'rank', name: '所有角色', note: () => '按聊天时长排名' },
@@ -1145,7 +1175,9 @@
         },
         who: {
             title: () => '头像', sub: () => '卡片上显示谁的头像',
-            body: () => `${seg('who', WHO, S().who || 'b')}<div class="xs-foot">两个：主头像是角色，你说的话旁边是你的头像。只有我：主头像换成你的。</div>`,
+            body: () => { const s = S(); return `<div class="xs-card">${sw('avC', '显示角色头像', s.avC !== false)}${sw('avU', '显示我的头像', s.avU !== false)}</div>
+<div class="xs-h3">头像大小</div>${seg('avSize', [['l', '大'], ['m', '中'], ['s', '小']], s.avSize || 'l')}
+<div class="xs-foot">每套卡片上面都有一排头像，下面写相识第几天。两个都关就不显示。</div>`; },
         },
         stats: {
             title: () => '详细数据', sub: () => cur ? nameOf(cur.c) : '先打开一个角色的聊天',
@@ -1186,6 +1218,7 @@
         openedAt = Date.now();
         sheet.querySelector('.xs-mask').addEventListener('click', () => { if (Date.now() - openedAt > 500) close(); });
         sheet.addEventListener('click', onClick);
+        sheet.addEventListener('change', e => { const k = e.target?.dataset?.k; if (!k) return; S()[k] = !!e.target.checked; save(); refresh(); });
         sheet.querySelector('.xs-file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importSkin(f); });
         grabToClose();
         try { history.pushState({ xs: 1 }, ''); pushed = true; } catch (e) { }
