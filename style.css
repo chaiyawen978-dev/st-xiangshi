@@ -9,17 +9,17 @@
 #xs_root{position:fixed!important;inset:0!important;z-index:2147483000!important;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif!important;font-size:15px!important;line-height:1.4!important;color:#1f1f1f!important}
 #xs_root .xs-mask{position:absolute!important;inset:0!important;background-color:rgba(0,0,0,.28)!important;opacity:0!important;transition:opacity .15s!important}
 #xs_root.in .xs-mask{opacity:1!important}
-#xs_root .xs-sheet{position:absolute!important;left:0!important;right:0!important;bottom:0!important;margin:0 auto!important;width:100%!important;max-width:560px!important;
- max-height:86dvh!important;display:flex!important;flex-direction:column!important;background-color:#fff!important;border-radius:16px 16px 0 0!important;
- padding:0 0 env(safe-area-inset-bottom)!important;opacity:0!important;transition:opacity .15s!important}
+#xs_root .xs-sheet{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:flex!important;flex-direction:column!important;background-color:#fff!important;
+ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;opacity:0!important;transition:opacity .15s,background-color .2s!important}
 #xs_root.in .xs-sheet{opacity:1!important}
 #xs_root .xs-grab{flex:none!important;height:20px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #xs_root .xs-grab::after{content:""!important;display:block!important;width:36px!important;height:4px!important;border-radius:2px!important;background-color:#e3e3e3!important}
-#xs_root .xs-hd{flex:none!important;display:flex!important;align-items:center!important;gap:8px!important;padding:2px 12px 8px 20px!important}
+#xs_root .xs-hd{flex:none!important;display:flex!important;align-items:center!important;gap:8px!important;padding:12px 12px 8px 20px!important;width:100%!important;max-width:600px!important;margin:0 auto!important}
 #xs_root .xs-name{font-size:17px!important;font-weight:600!important;color:#111!important}
 #xs_root .xs-n{flex:1 1 auto!important;font-size:13px!important;color:#a0a0a0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #xs_root .xs-x{width:32px!important;height:32px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#8a8a8a!important}
-#xs_root .xs-body{flex:1 1 auto!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;scrollbar-width:none!important;min-height:160px!important;padding:0 20px 12px!important}
+#xs_root .xs-body{flex:1 1 auto!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;scrollbar-width:none!important;min-height:160px!important;padding:0 20px 12px!important;width:100%!important;max-width:600px!important;margin:0 auto!important}
 #xs_root .xs-body::-webkit-scrollbar{display:none!important}
 #xs_root .xs-empty{padding:48px 0!important;text-align:center!important;font-size:14px!important;color:#b0b0b0!important}
 #xs_root .xs-hero{padding:10px 0 18px!important;text-align:center!important}
@@ -46,12 +46,12 @@
 #xs_root .xs-ti{font-size:15px!important;color:#1f1f1f!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #xs_root .xs-rs{font-size:12px!important;color:#a8a8a8!important;margin-top:2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #xs_root .xs-rv{flex:none!important;font-size:13px!important;font-weight:600!important;color:#111!important}
-#xs_root .xs-foot{flex:none!important;display:flex!important;gap:8px!important;padding:10px 16px 14px!important;border-top:.5px solid #ededed!important}
+#xs_root .xs-foot{flex:none!important;display:flex!important;gap:8px!important;padding:10px 16px 14px!important;border-top:.5px solid #ededed!important;width:100%!important;max-width:600px!important;margin:0 auto!important}
 #xs_root .xs-main,#xs_root .xs-sec{flex:1 1 0!important;height:44px!important;border-radius:12px!important;font-size:14px!important;font-weight:600!important;white-space:nowrap!important}
 #xs_root .xs-main{background-color:#111!important;color:#fff!important}
 #xs_root .xs-sec{background-color:#f4f4f5!important;color:#1f1f1f!important}
 #xs_root .xs-re{flex:0 0 auto!important;padding:0 18px!important}
-#xs_root .xs-cardhost{display:block!important;margin-top:4px!important}
+#xs_root .xs-cardhost{display:block!important;margin:0 -20px!important}
 #xs_root .xs-tip{font-size:12px!important;color:#a0a0a0!important;padding:4px 0 6px!important}
 #xs_root .xs-sk{cursor:pointer!important}
 #xs_root .xs-sk::after{left:30px!important}
@@ -59,3 +59,15 @@
 #xs_root .xs-dot.on{border:5px solid #111!important}
 #xs_root .xs-mini{flex:none!important;height:28px!important;padding:0 12px!important;border-radius:14px!important;background-color:#f4f4f5!important;color:#d4473d!important;font-size:12px!important}
 #xs_root .xs-hd .xs-x+.xs-x{margin-left:-6px!important}
+#xs_root .xs-seg-t{font-size:12px!important;color:#a0a0a0!important;padding:4px 0 6px!important}
+#xs_root .xs-seg{display:flex!important;gap:4px!important;padding:3px!important;border-radius:10px!important;background-color:#f4f4f5!important;margin-bottom:10px!important}
+#xs_root .xs-seg button{flex:1 1 0!important;height:32px!important;border-radius:8px!important;font-size:13px!important;color:#6b6b6b!important}
+#xs_root .xs-seg button.on{background-color:#fff!important;color:#111!important;font-weight:600!important;box-shadow:0 1px 3px rgba(0,0,0,.08)!important}
+/* 深色美化时，顶栏底栏跟着变深 */
+#xs_root.dk{color:#F2F2F7!important}
+#xs_root.dk .xs-name{color:#F2F2F7!important}
+#xs_root.dk .xs-x{color:#AEAEB2!important}
+#xs_root.dk .xs-note{color:#636366!important}
+#xs_root.dk .xs-foot{border-top-color:#2C2C2E!important}
+#xs_root.dk .xs-sec{background-color:#1C1C1E!important;color:#F2F2F7!important}
+#xs_root.dk .xs-main{background-color:#F2F2F7!important;color:#000!important}

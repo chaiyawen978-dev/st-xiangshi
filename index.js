@@ -87,7 +87,7 @@
     /* ---------- 美化（照着我的几套聊天美化做的统计卡片） ----------
        一套美化 = { name, css, html }。html 里用 {{占位}}，css 只管 .xs-card 里面。
        日间 / 夜间：卡片外层多一个 .xs-night，颜色用变量 --bg --fg --mute --line --soft --acc。 */
-    const KEYS = 'char 角色名 · user 你的名字 · days 认识第几天 · first 第一次聊天时间 · firstDate 第一次日期 · firstTime 第一次几点 · last 上次聊天 · lastAgo 上次是多久前 · today 今天 · time 一共聊了 · live 真正陪着 · total 消息条数 · me 你说了几条 · ta TA 说了几条 · words 字数 · activeDays 聊过几天 · sessions 聊了几次 · streak 最长连续 · topHour 最常几点 · chats 几段聊天 · firstTa TA 的第一句 · firstMe 你的第一句 · charAvatar 角色头像 · userAvatar 你的头像 · bars 24 小时柱状图';
+    const KEYS = 'char 角色名 · user 你的名字 · days 认识第几天 · first 第一次聊天时间 · firstDate 第一次日期 · firstTime 第一次几点 · last 上次聊天 · lastAgo 上次是多久前 · today 今天 · time 一共聊了 · live 真正陪着 · total 消息条数 · me 你说了几条 · ta TA 说了几条 · words 字数 · activeDays 聊过几天 · sessions 聊了几次 · streak 最长连续 · topHour 最常几点 · chats 几段聊天 · firstTa TA 的第一句 · firstMe 你的第一句 · avatars 头像（按设置：两个 / 只有角色 / 只有你 / 不要） · charAvatar 角色头像 · userAvatar 你的头像 · bars 24 小时柱状图';
     const BASE_CSS = `
 .xs-card{--bg:#FFFFFF;--fg:#1C1C1E;--mute:#8E8E93;--line:#E5E5EA;--soft:#F2F2F7;--acc:#1C1C1E;
  background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
@@ -100,7 +100,9 @@
 .xs-card .bars i{flex:1;background:var(--line);border-radius:2px;min-height:2px}
 .xs-card .bars i.on{background:var(--acc)}
 .xs-card .axis{display:flex;justify-content:space-between;font-size:10px;color:var(--mute);margin-top:4px}
-.xs-card .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}`;
+.xs-card .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.xs-card .xa{display:flex;align-items:center;flex:none}
+.xs-card .xa .av+.av{margin-left:-10px;box-shadow:0 0 0 2px var(--bg)}`;
 
     const BUILTIN = [
         { id: 'plain', name: '简约', css: `
@@ -115,7 +117,7 @@
 .t{font-size:13px;font-weight:600;margin:16px 0 8px}
 .q{font-size:13px;background:var(--soft);border-radius:12px;padding:9px 12px;margin-bottom:6px}
 .q b{font-size:11px;background:var(--acc);color:var(--bg);border-radius:7px;padding:0 6px;margin-right:6px}`, html: `
-<div class="hd"><img class="av" src="{{charAvatar}}"><div><div class="k">和 {{char}} 认识</div><div class="big">第 {{days}} 天</div></div></div>
+<div class="hd">{{avatars}}<div><div class="k">和 {{char}} 认识</div><div class="big">第 {{days}} 天</div></div></div>
 <div class="sub">第一次聊天 {{first}} · 上次 {{lastAgo}}</div>
 <div class="grid">
 <div class="c"><div class="v">{{time}}</div><div class="l">一共聊了</div></div>
@@ -130,7 +132,8 @@
         { id: 'sms', name: '定时短信', css: `
 .xs-card{padding:18px 14px 14px}
 .top{text-align:center}
-.top .av{margin:0 auto 6px;width:52px;height:52px}
+.top .xa{justify-content:center;margin-bottom:6px}
+.top .av{width:52px;height:52px}
 .nm{font-size:15px;font-weight:600}
 .st{font-size:12px;color:var(--mute)}
 .sep{text-align:center;font-size:11px;color:var(--mute);margin:16px 0 10px}
@@ -149,7 +152,7 @@
 .bar .up{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--bg);text-align:center;line-height:30px;font-size:15px;font-weight:700}
 .bar .ck{width:22px;height:22px;border:1.5px solid var(--mute);border-radius:50%;position:relative}
 .bar .ck::after{content:"";position:absolute;left:9px;top:4px;width:5px;height:6px;border-left:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute)}`, html: `
-<div class="top"><img class="av" src="{{charAvatar}}"><div class="nm">{{char}}</div><div class="st">已设置 {{total}} 条定时消息</div></div>
+<div class="top">{{avatars}}<div class="nm">{{char}}</div><div class="st">已设置 {{total}} 条定时消息</div></div>
 <div class="sep">{{firstDate}}</div>
 <div class="bn"><div class="app">时空胶囊</div><div class="bt">你们已经认识 {{days}} 天了</div></div>
 <div class="me"><div class="meta">定时发送 · {{first}}</div><div class="tx">{{firstMe}}</div></div>
@@ -163,7 +166,6 @@
 .xs-card.xs-night{--acc:#C9B48A}
 .rings{display:flex;justify-content:center;margin-bottom:10px}
 .rings .av{width:48px;height:48px;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--acc)}
-.rings .r2{margin-left:-12px}
 .nm{font-size:17px;font-weight:600;letter-spacing:.5px}
 .dt{font-size:11px;color:var(--mute);letter-spacing:2px;margin-top:2px}
 .ttl{font-size:11px;color:var(--acc);letter-spacing:4px;margin:18px 0 8px}
@@ -173,7 +175,7 @@
 .v{font-size:13.5px;flex:1}
 .vow{font-size:14px;line-height:1.8;color:var(--fg);margin:18px 6px 14px;font-style:italic}
 .ft{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:var(--acc)}`, html: `
-<div class="rings"><img class="av" src="{{charAvatar}}"><img class="av r2" src="{{userAvatar}}"></div>
+<div class="rings">{{avatars}}</div>
 <div class="nm">{{char}} &amp; {{user}}</div><div class="dt">{{today}}</div>
 <div class="ttl">流 程 单</div>
 <div class="row"><span class="tm">{{firstTime}}</span><span class="st">迎宾</span><span class="v">{{firstDate}} 初次相遇</span></div>
@@ -187,8 +189,7 @@
 
         { id: 'contrat', name: 'Contrat', css: `
 .hd{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--fg)}
-.avs{display:flex;gap:4px}
-.avs .av{width:36px;height:36px}
+.hd .av{width:36px;height:36px}
 .pt{font-size:14px;font-weight:600}
 .cm{font-size:10px;letter-spacing:2px;color:var(--mute);margin-top:2px}
 .art{padding:12px 0;border-bottom:.5px solid var(--line)}
@@ -199,7 +200,7 @@
 .sign div{flex:1}
 .sign .l{display:block;font-size:11px;color:var(--mute)}
 .sign .ln{display:block;font-size:16px;font-style:italic;font-family:"Snell Roundhand","Kaiti SC","STKaiti",serif;border-bottom:1px solid var(--fg);padding:6px 0 2px}`, html: `
-<div class="hd"><div class="avs"><img class="av" src="{{charAvatar}}"><img class="av" src="{{userAvatar}}"></div><div><div class="pt">甲方 {{char}} · 乙方 {{user}}</div><div class="cm">CONTRAT DE MARIAGE · {{today}}</div></div></div>
+<div class="hd">{{avatars}}<div><div class="pt">甲方 {{char}} · 乙方 {{user}}</div><div class="cm">CONTRAT DE MARIAGE · {{today}}</div></div></div>
 <div class="art"><div class="no">§ 第 1 条 · 相识</div><p>甲乙双方自 {{first}} 起相识，至今第 {{days}} 天。</p></div>
 <div class="art"><div class="no">§ 第 2 条 · 交谈</div><p>双方累计交谈 {{time}}，共 {{sessions}} 次。</p></div>
 <div class="art"><div class="no">§ 第 3 条 · 记录</div><p>甲方发言 {{ta}} 条，乙方发言 {{me}} 条，合计 {{words}} 字。</p></div>
@@ -221,7 +222,7 @@
 .lg{padding:12px 0;border-bottom:.5px solid var(--line)}
 .cap{font-size:10.5px;color:var(--mute);letter-spacing:.5px;margin-bottom:4px}
 .tx{font-size:14px;line-height:1.8}`, html: `
-<div class="hd"><div class="vf"><img class="av" src="{{charAvatar}}"></div><div><div class="rec mono"><i></i>AEGIS · REC · {{today}}</div><div class="nm">{{char}}</div></div></div>
+<div class="hd"><div class="vf">{{avatars}}</div><div><div class="rec mono"><i></i>AEGIS · REC · {{today}}</div><div class="nm">{{char}}</div></div></div>
 <div class="lg"><div class="cap mono">CAM 01 · 大门 · {{firstTime}}</div><div class="tx">首次接触：{{first}}。对象 {{user}}。</div></div>
 <div class="lg"><div class="cap mono">CAM 02 · 主书房 · DAY {{days}}</div><div class="tx">监控第 {{days}} 天，累计接触 {{time}}，共 {{sessions}} 次。</div></div>
 <div class="lg"><div class="cap mono">CAM 03 · 画廊 · LOG</div><div class="tx">记录 {{total}} 条（{{char}} {{ta}} / {{user}} {{me}}），{{words}} 字。</div></div>
@@ -243,7 +244,7 @@
 .k{font-size:14px}
 .s{font-size:11px;color:var(--mute)}
 .rv{font-size:13px;color:var(--mute);white-space:nowrap}`, html: `
-<div class="hd"><div class="aw"><img class="av" src="{{charAvatar}}"><span class="bd">{{ta}}</span></div><div><div class="nm">{{char}}</div><div class="mc">{{ta}} 个未接来电</div></div></div>
+<div class="hd"><div class="aw">{{avatars}}<span class="bd">{{ta}}</span></div><div><div class="nm">{{char}}</div><div class="mc">{{ta}} 个未接来电</div></div></div>
 <div class="sh">通话记录</div>
 <div class="r"><span class="ic">↙</span><div class="rt"><div class="k">来电</div><div class="s">第一次 · {{first}}</div></div><span class="rv">第 {{days}} 天</span></div>
 <div class="r"><span class="ic">◷</span><div class="rt"><div class="k">通话总时长</div><div class="s">共 {{sessions}} 次通话</div></div><span class="rv">{{time}}</span></div>
@@ -257,7 +258,7 @@
 .xs-card.xs-night{--bg:#000000;--fg:#F3EFE8;--mute:#8E857A;--line:#2A2621;--soft:#141210;--acc:#B08D57}
 .hd{display:flex;align-items:center;gap:12px}
 .hd .av{width:36px;height:36px}
-.mid{flex:1;text-align:center}
+.mid{flex:1;text-align:center;min-width:0}
 .cap{width:18px;height:10px;border:1px solid var(--acc);border-bottom:0;border-radius:3px 3px 0 0;margin:0 auto 3px}
 .brand{font-size:22px;letter-spacing:1px}
 .notes{font-size:9px;color:var(--mute);letter-spacing:.3px;white-space:nowrap}
@@ -269,7 +270,7 @@
 .rv{font-size:15px;margin-top:2px}
 .dash{width:26px;height:1px;background:var(--acc);margin-top:6px}
 .q{font-size:14px;line-height:1.85;text-align:center;margin-top:16px;font-style:italic}`, html: `
-<div class="hd"><img class="av" src="{{charAvatar}}"><div class="mid"><div class="cap"></div><div class="brand">Clive Christian</div><div class="notes">Nutmeg · Sandalwood · Spice · Amber · Leather</div></div><div style="width:36px"></div></div>
+<div class="hd">{{avatars}}<div class="mid"><div class="cap"></div><div class="brand">Clive Christian</div><div class="notes">Nutmeg · Sandalwood · Spice · Amber · Leather</div></div></div>
 <div class="amber"></div>
 <div class="no">N°{{days}}</div><div class="nsub">与 {{char}} 相识的第 {{days}} 天</div>
 <div class="r"><div class="rh">N°1 —— Nutmeg 肉豆蔻 · {{firstDate}}</div><div class="rv">前调：初次相遇 {{firstTime}}</div></div>
@@ -280,6 +281,8 @@
 <div class="q">“{{firstTa}}”</div>` },
 
         { id: 'glass', name: 'Glass Room', css: `
+.gh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.gh .av{width:38px;height:38px}
 .ttl{font-size:24px;font-weight:700}
 .sub{font-size:12px;color:var(--mute);margin-bottom:14px}
 .tiles{display:flex;gap:8px;margin-bottom:14px}
@@ -293,7 +296,7 @@
 .ds i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#34C759;margin-right:4px;vertical-align:1px}
 .sw{width:40px;height:24px;border-radius:12px;background:var(--acc);position:relative;flex:none}
 .sw::after{content:"";position:absolute;right:2px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bg)}`, html: `
-<div class="ttl">玻璃花房</div><div class="sub">从外面看不到里面 · {{char}} · {{user}}</div>
+<div class="gh"><div><div class="ttl">玻璃花房</div><div class="sub">从外面看不到里面 · {{char}} · {{user}}</div></div>{{avatars}}</div>
 <div class="tiles"><div class="tile"><div class="tv">{{days}} 天</div><div class="tl">相识</div></div><div class="tile"><div class="tv">{{time}}</div><div class="tl">陪伴</div></div><div class="tile"><div class="tv">{{total}}</div><div class="tl">消息</div></div></div>
 <div class="dev"><div class="dt"><div class="dn">温度</div><div class="ds"><i></i>已调节 · 第一次 {{first}}</div></div><span class="sw"></span></div>
 <div class="dev"><div class="dt"><div class="dn">灯光</div><div class="ds"><i></i>最常在 {{topHour}}:00 亮着</div></div><span class="sw"></span></div>
@@ -303,6 +306,8 @@
 
         { id: 'hands', name: 'Hold Hands', css: `
 .xs-card{text-align:center}
+.ht .xa{justify-content:center;margin-bottom:8px}
+.ht .av{width:40px;height:40px}
 .nm{font-size:20px;font-weight:700}
 .cp{font-size:12px;color:var(--mute)}
 .hs{margin:14px auto 6px;width:150px;height:44px}
@@ -313,7 +318,7 @@
 .r span:last-child{color:var(--mute);white-space:nowrap}
 .d{font-size:11px;color:var(--mute);text-align:left;margin-top:14px}
 .q{font-size:14px;line-height:1.8;text-align:left;margin-top:4px}`, html: `
-<div class="nm">{{char}}</div><div class="cp">18 · 20</div>
+<div class="ht">{{avatars}}</div><div class="nm">{{char}}</div><div class="cp">18 · 20</div>
 <div class="hs"><svg viewBox="0 0 150 44"><path d="M2 24h34"/><rect x="36" y="16" width="14" height="16" rx="5"/><path d="M50 19h18M50 23.5h20M50 28h17M41 16c0-5 3-7 7-6"/><path d="M148 24h-34"/><rect x="100" y="16" width="14" height="16" rx="5"/><path d="M100 19H82M100 23.5H80M100 28H83M109 16c0-5-3-7-7-6"/></svg></div>
 <div class="big">第 {{days}} 天</div><div class="sb">● 第 {{sessions}} 次没牵上 · {{lastAgo}}</div>
 <div class="r"><span>一起待了</span><span>{{time}}</span></div>
@@ -328,8 +333,10 @@
     // 别人给的美化：去掉脚本和 on 事件，只留样子
     const clean = h => String(h || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
     const cleanCss = c => String(c || '').replace(/<\/?style[^>]*>/gi, '').replace(/@import[^;]+;/gi, '');
-    const RAW = new Set(['bars', 'charAvatar', 'userAvatar']);
-    const fill = (tpl, V) => tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => RAW.has(k) ? String(V[k] ?? '') : esc(V[k] ?? ''));
+    const RAW = new Set(['bars', 'charAvatar', 'userAvatar', 'avatars']);
+    const WHO = [['b', '两个'], ['c', '只有角色'], ['u', '只有我'], ['no', '不要']];
+    const avatarsHtml = V => { const w = S().who || 'b'; if (w === 'no') return ''; const c = `<img class="av ac" src="${V.charAvatar}">`, u = `<img class="av au" src="${V.userAvatar}">`; return `<span class="xa xa-${w}">${w === 'c' ? c : w === 'u' ? u : c + u}</span>`; };
+    const fill = (tpl, V) => (V = { ...V, avatars: avatarsHtml(V) }, tpl).replace(/\{\{(\w+)\}\}/g, (m, k) => RAW.has(k) ? String(V[k] ?? '') : esc(V[k] ?? ''));
     const ph = n => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#E5E5EA"/><text x="40" y="52" font-size="34" text-anchor="middle" fill="#8E8E93" font-family="sans-serif">${esc(String(n || '?').slice(0, 1))}</text></svg>`);
     function userAvatar() {
         const img = document.querySelector('#chat .mes[is_user="true"] .avatar img') || document.querySelector('#user_avatar_block .avatar.selected img');
@@ -357,7 +364,16 @@
         host.innerHTML = '<div class="xs-cardhost"></div><div class="xs-note">「一共聊了」按消息时间算，隔 20 分钟以上算新的一次；「真正陪着」从装上插件那天起记录。</div>';
         const sh = host.querySelector('.xs-cardhost').attachShadow({ mode: 'open' });
         const { css, html } = cardHtml(V);
-        sh.innerHTML = `<style>:host{all:initial;display:block}${css}</style>${html}`;
+        sh.innerHTML = `<style>:host{all:initial;display:block}${css}.xs-card{border-radius:0}</style>${html}`;
+        tint(getComputedStyle(sh.querySelector('.xs-card')).backgroundColor);
+    }
+    // 整页跟着美化的底色走，深色底时顶栏底栏也变深
+    function tint(bg) {
+        const sheet = root?.querySelector('.xs-sheet'); if (!sheet) return;
+        if (!bg) { sheet.style.removeProperty('background-color'); root.classList.remove('dk'); return; }
+        sheet.style.setProperty('background-color', bg, 'important');
+        const m = bg.match(/\d+(\.\d+)?/g) || [255, 255, 255];
+        root.classList.toggle('dk', (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 128);
     }
 
     /* ---------- 存成图片 ---------- */
@@ -410,10 +426,10 @@
         showSkins();
     }
     function showSkins() {
-        view = 'skin';
+        view = 'skin'; tint('');
         root.querySelector('.xs-n').textContent = '美化';
         const cur = curSkin().id;
-        body(`<div class="xs-tip">选一套，「当前角色」那页就换成这个样子。导出的文件可以改了再导入，或者发给别人。</div>` + skinList().map(k => `<div class="xs-row xs-sk" data-act="pick" data-id="${esc(k.id)}"><span class="xs-dot${k.id === cur ? ' on' : ''}"></span><div class="xs-t"><div class="xs-ti">${esc(k.name)}</div><div class="xs-rs">${k.id.startsWith('u') ? '导入的' : '内置'}</div></div>${k.id.startsWith('u') ? `<button type="button" class="xs-mini" data-act="delskin" data-id="${esc(k.id)}">删除</button>` : ''}</div>`).join(''));
+        body(`<div class="xs-seg-t">头像</div><div class="xs-seg">${WHO.map(([v, t]) => `<button type="button" class="${(S().who || 'b') === v ? 'on' : ''}" data-act="who" data-v="${v}">${t}</button>`).join('')}</div><div class="xs-tip">选一套，「当前角色」那页就换成这个样子。导出的文件可以改了再导入，或者发给别人。</div>` + skinList().map(k => `<div class="xs-row xs-sk" data-act="pick" data-id="${esc(k.id)}"><span class="xs-dot${k.id === cur ? ' on' : ''}"></span><div class="xs-t"><div class="xs-ti">${esc(k.name)}</div><div class="xs-rs">${k.id.startsWith('u') ? '导入的' : '内置'}</div></div>${k.id.startsWith('u') ? `<button type="button" class="xs-mini" data-act="delskin" data-id="${esc(k.id)}">删除</button>` : ''}</div>`).join(''));
         root.querySelector('.xs-foot').innerHTML = `<button type="button" class="xs-sec" data-act="impskin">导入美化</button><button type="button" class="xs-sec" data-act="expskin">导出这套</button><button type="button" class="xs-main" data-act="one">好了</button>`;
     }
 
@@ -427,14 +443,15 @@
         try { const m = document.getElementById('extensionsMenu'); if (m) m.style.display = 'none'; } catch (e) { }
         if (root) return;
         root = document.createElement('div'); root.id = 'xs_root';
-        root.innerHTML = `<div class="xs-mask"></div><div class="xs-sheet"><div class="xs-grab"></div>
+        root.innerHTML = `<div class="xs-sheet">
 <div class="xs-hd"><div class="xs-name">相识时光</div><div class="xs-n"></div><button type="button" class="xs-x" data-act="night" aria-label="日间夜间">${MOON}</button><button type="button" class="xs-x" data-act="skin" aria-label="美化">${BRUSH}</button><button type="button" class="xs-x" data-act="img" aria-label="存图">${PIC}</button><button type="button" class="xs-x" data-act="close" aria-label="关闭">${X}</button></div>
 <div class="xs-body"></div><div class="xs-foot"></div><input type="file" accept=".json" class="xs-file" hidden></div>`;
         root.querySelector('.xs-file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importSkin(f); });
         document.body.appendChild(root);
         void root.offsetHeight; root.classList.add('in');
+        // 手机返回键 = 关掉
+        try { history.pushState({ xs: 1 }, ''); pushed = true; } catch (e) { }
         root.addEventListener('click', e => {
-            if (e.target.classList.contains('xs-mask')) return close();
             const b = e.target.closest('[data-act]'); if (!b) return;
             const a = b.dataset.act;
             if (a === 'close') close();
@@ -444,6 +461,7 @@
             else if (a === 'night') { S().night = !S().night; save(); if (view === 'one' && lastCard) paintCard(valuesOf(lastCard.c, lastCard.st)); }
             else if (a === 'skin') view === 'skin' ? showOne() : showSkins();
             else if (a === 'img') saveImage();
+            else if (a === 'who') { S().who = b.dataset.v; save(); showSkins(); }
             else if (a === 'pick') { S().skin = b.dataset.id; save(); showSkins(); }
             else if (a === 'delskin') { e.stopPropagation(); S().skins = (S().skins || []).filter(k => k.id !== b.dataset.id); if (S().skin === b.dataset.id) S().skin = 'plain'; save(); showSkins(); }
             else if (a === 'impskin') root.querySelector('.xs-file').click();
@@ -452,12 +470,14 @@
         view = curAvatar() ? 'one' : 'rank';
         view === 'one' ? showOne() : showRank();
     }
-    function close() { if (!root) return; const r = root; root = null; r.classList.remove('in'); setTimeout(() => r.remove(), 200); }
+    let pushed = false;
+    window.addEventListener('popstate', () => { if (root) { pushed = false; close(); } });
+    function close() { if (!root) return; const r = root; root = null; r.classList.remove('in'); setTimeout(() => r.remove(), 200); if (pushed) { pushed = false; try { history.back(); } catch (e) { } } }
     const body = h => { if (root) root.querySelector('.xs-body').innerHTML = h; };
     const foot = () => { if (root) root.querySelector('.xs-foot').innerHTML = `<button type="button" class="${view === 'one' ? 'xs-main' : 'xs-sec'}" data-act="one">当前角色</button><button type="button" class="${view === 'rank' ? 'xs-main' : 'xs-sec'}" data-act="rank">所有角色</button><button type="button" class="xs-sec xs-re" data-act="re">刷新</button>`; };
 
     async function showOne() {
-        view = 'one'; foot();
+        view = 'one'; tint(''); foot();
         const av = curAvatar();
         const c = (ctx().characters || []).find(x => x.avatar === av);
         if (!c) { root.querySelector('.xs-n').textContent = ''; body('<div class="xs-empty">先打开一个角色的聊天</div>'); return; }
@@ -471,7 +491,7 @@
     }
 
     async function showRank() {
-        foot();
+        tint(''); foot();
         root.querySelector('.xs-n').textContent = '';
         if (!rank) {
             if (ranking) return;
